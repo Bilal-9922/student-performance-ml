@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: linear-gradient(to right, #43cea2, #185a9d);
+            text-align: center;
+            color: #333;
+        }
+
+        .card {
+            width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 15px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .result {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .info {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        .info:hover {
+            transform: scale(1.05);
+            transition: 0.3s;
+            color: #185a9d;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #185a9d;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0f3d6b;
+            transform: scale(1.1);
+        }
+
+        img {
+            margin-top: 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        /* 🔥 STUDY PLAN CARD */
+        .study-plan {
+            margin-top: 30px;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: left;
+            animation: slideUp 1s ease;
+        }
+
+        .study-plan h3 {
+            text-align: center;
+        }
+
+        .study-plan ul {
+            padding-left: 20px;
+        }
+
+        .study-plan li {
+            margin: 8px 0;
+            transition: 0.3s;
+        }
+
+        .study-plan li:hover {
+            transform: translateX(10px);
+            color: #d35400;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes slideUp {
+            from {transform: translateY(50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>📊 Prediction Result</h1>
+
+    <div class="result">{{ prediction }}</div>
+
+    <div class="info"><b>Confidence:</b> {{ confidence }}%</div>
+    <div class="info"><b>Category:</b> {{ category }}</div>
+    <div class="info"><b>Risk Level:</b> {{ risk }}</div>
+
+    <div class="info"><b>Suggestion:</b> {{ suggestion }}</div>
+
+    <img src="/static/chart.png" width="350">
+
+    <br>
+    <a href="/" class="btn">Try Again</a>
+
+    <!-- 🔥 STUDY PLAN SECTION (NOW HIGHLIGHTED) -->
+    <div class="study-plan">
+        <h3>📅 Personalized Daily Study Plan</h3>
+        <ul>
+            {% for item in study_plan %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>

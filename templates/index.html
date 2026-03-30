@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Student Advisor</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            overflow-x: hidden;
+        }
+
+        /* 🔥 HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            color: white;
+            animation: slideDown 1s ease;
+        }
+
+        .header img {
+            width: 50px;
+            margin-right: 10px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        /* 🔥 MAIN CARD */
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 15px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* INPUTS */
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 8px #667eea;
+            outline: none;
+            transform: scale(1.03);
+        }
+
+        /* BUTTON */
+        button {
+            width: 95%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        /* DASHBOARD BUTTON */
+        .dashboard-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #333;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .dashboard-btn:hover {
+            background: black;
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+        }
+
+        /* 🔥 ANIMATIONS */
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        @keyframes slideDown {
+            from {transform: translateY(-50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 HEADER WITH LOGO -->
+<div class="header">
+    <img src="/static/logo.png" alt="Logo">
+    <h1>AI Student Performance Advisor</h1>
+</div>
+
+<!-- 🔥 MAIN FORM -->
+<div class="container">
+    <h2>🎓 Predict Your Performance</h2>
+
+    <form action="/predict" method="post">
+        <input type="number" name="studytime" placeholder="Study Time (1-4)" required>
+        <input type="number" name="absences" placeholder="Absences" required>
+        <input type="number" name="g1" placeholder="Grade 1 (out of 30)" required>
+        <input type="number" name="g2" placeholder="Grade 2 (out of 30)" required>
+
+        <button type="submit">🚀 Predict Now</button>
+    </form>
+
+    <a href="/dashboard" class="dashboard-btn">📊 View Dashboard</a>
+
+    <div class="footer">
+        AI-Based Academic Advisory System
+    </div>
+</div>
+
+</body>
+</html>
