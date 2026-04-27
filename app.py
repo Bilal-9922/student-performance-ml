@@ -63,3 +63,19 @@ if st.button("Predict"):
     else:
         st.write("- Maintain consistency")
         st.write("- Practice advanced problems")
+
+    import matplotlib.pyplot as plt
+    
+    st.subheader("📊 Performance Visualization")
+    
+    # Data for graph
+    labels = ['G1', 'G2']
+    values = [g1, g2]
+    
+    fig, ax = plt.subplots()
+    ax.bar(labels, values)
+    
+    ax.set_ylabel("Marks (out of 20)")
+    ax.set_title("Student Marks Comparison")
+    
+    st.pyplot(fig)
